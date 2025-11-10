@@ -11,17 +11,17 @@ import { GithubStrategy } from './auth-github.strategy';
 
 @Module({ 
   imports: [
-    PassportModule.register({ defaultStrategy: 'jwt' }),
+    PassportModule.register({ defaultStrategy: 'jwt' }), // 🛡️ Passport module bilan JWT default
     JwtModule.registerAsync({
       useFactory: (configService: ConfigService) => ({
-        secret: configService.get<string>('JWT_SECRET'),
-        signOptions: { expiresIn: '1h' },
+        secret: configService.get<string>('JWT_SECRET'), // 🔑 JWT secret
+        signOptions: { expiresIn: '1h' }, // ⏱️ Token muddati 1 soat
       }),
       inject: [ConfigService],
     }),
-    // UsersModule,
+    // UsersModule, // 👥 Foydalanuvchilar moduli (ixtiyoriy)
   ],
-  controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, GoogleStrategy, GithubStrategy],
+  controllers: [AuthController], // 🎛️ Auth controller
+  providers: [AuthService, JwtStrategy, GoogleStrategy, GithubStrategy], // 🔑 Providerlar
 })
-export class AuthModule {}
+export class AuthModule {} // 📦 Auth module

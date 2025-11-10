@@ -2,33 +2,23 @@ import { Injectable } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
 // import { UsersService } from "src/users/users.service";
 
-@Injectable()
+@Injectable() // 🏷️ Injectable service
 export class AuthService{
     constructor(
-        private jwtService: JwtService,
-        // private usersService: UsersService
+        private jwtService: JwtService, // 🔑 JWT service
+        // private usersService: UsersService // 👥 Users service (ixtiyoriy)
     ) {}
 
     async login (user: any) {
         const userData = {
-            email: user.email,
-            firstName: user.firstName || "",
-            lastName: user.lastName || "",
-            name: user.name || "",
-            picture: user.picture || "",
-            accessToken: user.accessToken,
+            email: user.email, // 📧 Email
+            firstName: user.firstName || "", // 👤 Ism
+            lastName: user.lastName || "", // 👤 Familiya
+            name: user.name || "", // 👤 To‘liq ism
+            picture: user.picture || "", // 🖼️ Profil rasmi
+            accessToken: user.accessToken, // 🔑 Access token
         };
 
-        // // const savedUser = await this.usersService.findOrCreate(userData)
-
-        // const payload = { email: savedUser.email, sub: savedUser.email}
-        // return {
-        //     acces_token: this.jwtService.sign(payload),
-        //     user: {
-        //         email: savedUser.email,
-        //         name: savedUser.name || `${savedUser.firstName} ${savedUser.lastName}`,
-        //         picture: savedUser.picture,
-        //     }
-        // }
+        // ✅ Shu yerda login yoki token yaratish mumkin
     }
 }

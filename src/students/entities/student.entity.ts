@@ -1,42 +1,42 @@
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
-@ObjectType()
-@Entity('students')
+@ObjectType() // ✅ GraphQL obyekt turi
+@Entity('students') // 📦 TypeORM entity (jadval nomi: students)
 export class Student {
   @PrimaryGeneratedColumn()
   @Field(() => Int)
-  id: number;
+  id: number; // 🔑 Talaba ID
 
   @Field()
   @Column()
-  fullName: string;
+  fullName: string; // 👤 To‘liq ism
 
   @Field()
   @Column()
-  phone: string;
+  phone: string; // ☎️ Telefon raqami
 
   @Field()
   @Column()
-  direction: string;
+  direction: string; // 🎯 Yo‘nalish / kurs
 
   @Field()
   @Column()
-  parentName: string;
+  parentName: string; // 👨‍👩‍👧‍👦 Ota-ona ismi
 
   @Field()
   @Column()
-  parentPhone: string;
+  parentPhone: string; // 📞 Ota-ona telefon raqami
 
   @Field({ nullable: true })
   @Column({ nullable: true })
-  photo?: string;
+  photo?: string; // 🖼️ Rasm (ixtiyoriy)
 
   @Field()
   @CreateDateColumn({ type: 'timestamp' })
-  joinedAt: Date;
+  joinedAt: Date; // ⏰ Qo‘shilgan sana
 
   @Field({ nullable: true })
   @Column({ type: 'timestamp', nullable: true })
-  leftAt?: Date;
+  leftAt?: Date; // 🏁 Chiqgan sana (ixtiyoriy)
 }

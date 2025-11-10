@@ -1,26 +1,26 @@
 import { ObjectType, Field, Int } from '@nestjs/graphql';
 import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
 
-@ObjectType()
-@Entity()
+@ObjectType() // ✅ GraphQL obyekt turi
+@Entity() // 📦 TypeORM entity (jadval)
 export class Inquiry {
   @PrimaryGeneratedColumn()
   @Field(() => Int)
-  id: number;
+  id: number; // 🔑 ID (avtomatik yaratiladi)
 
   @Field()
   @Column()
-  studentName: string;
+  studentName: string; //  Talaba ismi
 
   @Field()
   @Column()
-  phoneNumber: string;
+  phoneNumber: string; //  Telefon raqami
 
   @Field()
   @Column()
-  note: string;
+  note: string; // 📝 Izoh
 
   @Field()
   @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
-  createdAt: Date;
+  createdAt: Date; // ⏰ Yaratilgan vaqt
 }
